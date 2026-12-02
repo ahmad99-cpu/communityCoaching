@@ -29,7 +29,6 @@ export const site = {
    */
   sessions: {
     weekly: [
-      { day: 3, hour: 10, minute: 0 }, // Wednesday, 1 PM GMT+3
       { day: 6, hour: 12, minute: 0 }, // Saturday, 3 PM GMT+3
     ],
   },

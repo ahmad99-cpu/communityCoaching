@@ -18,6 +18,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { latestPatch } from "./current-patch.mjs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -156,7 +157,7 @@ const RANKS = {
 
 async function patchFromStratz(token) {
   const versions = (await stratz(token, `{ constants { gameVersions { name asOfDateTime } } }`)).constants.gameVersions;
-  const patch = versions.reduce((a, b) => (b.asOfDateTime > a.asOfDateTime ? b : a));
+  const patch = latestPatch(versions);
   const fields = Object.entries(RANKS)
     .map(([key, ranks]) => `${key}: winWeek(take: 12${ranks ? `, bracketIds: [${ranks}]` : ""}, groupBy: HERO_ID) { heroId week matchCount winCount }`)
     .join(" ");

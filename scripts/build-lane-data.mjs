@@ -31,6 +31,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { latestPatch } from "./current-patch.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_DIR = join(ROOT, "public", "data", "lanes");
@@ -72,15 +73,12 @@ let BATCH = 1;
  */
 async function patchWeeks(token) {
   const data = await stratz(token, "{ constants { gameVersions { name asOfDateTime } } }");
-  const now = Date.now() / 1000;
-  const patch = data.constants.gameVersions
-    .filter((v) => v.asOfDateTime <= now)
-    .sort((a, b) => b.asOfDateTime - a.asOfDateTime)[0];
+  const patch = latestPatch(data.constants.gameVersions);
   const weeks = [];
   for (let w = Math.max(Math.ceil(patch.asOfDateTime / WEEK_SECONDS), thisWeek - MAX_WEEKS); w < thisWeek; w++) weeks.push(w);
   const fresh = !weeks.length;
   if (fresh) weeks.push(thisWeek - 2, thisWeek - 1);
-  return { patch: fresh ? null : patch.name, weeks: weeks.map((w) => w * WEEK_SECONDS) };
+  return { patch: fresh ? null : patch.name, since: patch.asOfDateTime, weeks: weeks.map((w) => w * WEEK_SECONDS) };
 }
 
 /** The roles each hero is really played in, most played first (at least one). */
@@ -238,8 +236,9 @@ const TOURNAMENT_PRIOR = 20;
 const TOURNAMENT_MIN_ROLE = 8;
 
 /** Professional tournament match ids from the last TOURNAMENT_DAYS days (OpenDota, newest first, 100 a page). */
-async function tournamentMatchIds() {
-  const since = Date.now() / 1000 - TOURNAMENT_DAYS * 86400;
+async function tournamentMatchIds(patchSince) {
+  // The last TOURNAMENT_DAYS, but never games from before the current patch.
+  const since = Math.max(Date.now() / 1000 - TOURNAMENT_DAYS * 86400, patchSince);
   const ids = [];
   let before = "";
   for (let page = 0; page < 60; page++) {
@@ -267,8 +266,8 @@ function mapLane(lane, isRadiant) {
  * The tournaments bracket: every scored lane of every tournament game, counted per hero and role,
  * with its lane partners and lane opponents. Same shape as the rank brackets.
  */
-async function tournamentsBracket(token) {
-  const ids = await tournamentMatchIds();
+async function tournamentsBracket(token, patchSince) {
+  const ids = await tournamentMatchIds(patchSince);
   const stats = new Map(); // "hero_pos" -> { t, with: Map, vs: Map }
   const empty = (heroId2) => ({
     heroId2,
@@ -447,7 +446,7 @@ for (const [key, enumValue] of Object.entries(BRACKETS)) {
   console.log("lanes bracket", key, "done:", Object.keys(built[key]).length, "heroes");
 }
 // Tournaments sit right after Divine–Immortal on the page.
-const tournaments = await tournamentsBracket(token);
+const tournaments = await tournamentsBracket(token, period.since);
 built.tournaments = tournaments.bracket;
 dates.tournaments = tournaments.dates;
 console.log("lanes bracket tournaments done:", Object.keys(built.tournaments).length, "heroes");

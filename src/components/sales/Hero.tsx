@@ -5,6 +5,7 @@ import { CtaButton } from "@/components/site/CtaButton";
 import { FounderSpotsLeft } from "@/components/site/FounderSpotsLeft";
 import { Icon } from "@/components/site/Icons";
 import { useHeroParallax } from "@/hooks/useHeroParallax";
+import { WINS, type Win } from "@/content/wins";
 import eixnPortrait from "@/assets/eixn-portrait.webp";
 import eixnPortrait720 from "@/assets/eixn-portrait-720.webp";
 import eixnPortrait480 from "@/assets/eixn-portrait-480.webp";
@@ -12,6 +13,24 @@ import eixnPortrait480 from "@/assets/eixn-portrait-480.webp";
 // Hero entrance runs in plain CSS (.hero-in in index.css), so the headline and portrait
 // animate on first paint without waiting for JavaScript animation code.
 const fade = (delay: number) => ({ style: { animationDelay: `${delay}s` } });
+
+/** A member's rank-up, floating beside the portrait on desktop: the community is in the first screen. */
+function HeroWin({ win, delay, className }: { win: Win; delay: number; className: string }) {
+  return (
+    <div className={`hero-win pointer-events-none absolute z-10 hidden lg:block ${className}`} style={{ animationDelay: `${delay}s` }}>
+      <div className="hero-win-float flex items-center gap-3.5 rounded-2xl border border-white/10 bg-navy-raised/85 p-2.5 pr-6 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)] backdrop-blur-md" style={{ animationDelay: `${delay}s` }}>
+        {/* The left end of the game's popup is the rank medal. */}
+        <img src={win.image} alt="" width={293} height={186} className="h-14 w-[4.5rem] shrink-0 rounded-xl object-cover object-[12%_50%]" />
+        <div>
+          <p className="whitespace-nowrap text-xs text-text-muted">{win.name ?? "A member"} just reached</p>
+          <p className="whitespace-nowrap text-lg font-extrabold leading-tight text-gold">{win.rank}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const [firstWin, secondWin] = WINS;
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -34,6 +53,8 @@ export function Hero() {
         {/* Portrait (same cutout and motion as eixn-dota.com). Mobile: on top, with the headline
             overlapping its faded bottom. Desktop: right column, anchored to the bottom edge. */}
         <div className="relative mx-auto w-full max-w-[290px] pt-8 sm:max-w-[340px] lg:order-last lg:-mr-[clamp(2.5rem,6vw,7.5rem)] lg:flex lg:w-auto lg:max-w-none lg:items-end lg:pt-6">
+          <HeroWin win={secondWin} delay={1.3} className="left-[-9rem] top-[22%]" />
+          <HeroWin win={firstWin} delay={1.75} className="bottom-[20%] left-[-4rem]" />
           <div className="hero-portrait group relative w-full lg:w-auto">
             <div
               aria-hidden
@@ -73,7 +94,14 @@ export function Hero() {
             {...fade(0.16)}
             className="hero-in mt-8 flex flex-col items-center gap-x-6 gap-y-4 sm:flex-row sm:justify-center lg:mt-[clamp(1.25rem,3.4svh,2rem)] lg:justify-start"
           >
-            <CtaButton className="w-full px-10 py-4 text-base sm:w-auto short:py-3" />
+            <CtaButton
+              className="w-full rounded-full py-2.5 pl-9 pr-2.5 text-base sm:w-auto short:py-2"
+              trailing={
+                <span aria-hidden className="ml-3 flex h-11 w-11 items-center justify-center rounded-full bg-navy text-gold">
+                  <Icon name="arrow" className="h-5 w-5" />
+                </span>
+              }
+            />
             <FounderSpotsLeft className="text-sm" />
           </div>
           {/* Friction removers only (Graziosi/Hormozi): the price comes after the value stack, in Pricing. */}

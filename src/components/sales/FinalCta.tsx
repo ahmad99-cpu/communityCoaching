@@ -1,6 +1,7 @@
 import { WideContainer } from "@/components/layout/Container";
 import { Reveal } from "@/components/common/Reveal";
 import { CtaButton } from "@/components/site/CtaButton";
+import { Icon } from "@/components/site/Icons";
 import { FounderSpotsLeft } from "@/components/site/FounderSpotsLeft";
 import { useContent } from "@/lib/content";
 import eixnSmile from "@/assets/eixn-smile.webp";
@@ -15,7 +16,7 @@ import eixnSmile1024 from "@/assets/eixn-smile-1024.webp";
 export function FinalCta() {
   const founderPrice = useContent("pricing").founder.price;
   return (
-    <section className="relative overflow-hidden border-t border-navy-border py-20 sm:py-24">
+    <section className="relative overflow-hidden border-t border-navy-border py-20 sm:py-28">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_25%_50%,rgba(232,181,74,0.12),transparent_70%)]"
@@ -31,12 +32,12 @@ export function FinalCta() {
             width={1404}
             height={1146}
             loading="lazy"
-            className="relative block h-auto w-full rounded-card border border-gold/30 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]"
+            className="relative block h-auto w-full rounded-[20px] border border-gold/30 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]"
           />
         </Reveal>
 
         <Reveal delay={0.08} className="text-center lg:text-left">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">A note from Eixn</p>
+          <p className="text-sm font-semibold text-gold">A note from Eixn</p>
           <h2 className="section-heading mt-3">
             Your next topic starts <span className="text-gold">this week.</span>
           </h2>
@@ -59,7 +60,14 @@ export function FinalCta() {
           </div>
           <p className="mt-4 font-display text-2xl font-bold text-gold">Eixn</p>
 
-          <CtaButton className="mt-8 w-full px-10 py-4 text-base sm:w-auto" />
+          <CtaButton
+            className="mt-8 w-full rounded-full py-2.5 pl-9 pr-2.5 text-base sm:w-auto"
+            trailing={
+              <span aria-hidden className="ml-3 flex h-11 w-11 items-center justify-center rounded-full bg-navy text-gold">
+                <Icon name="arrow" className="h-5 w-5" />
+              </span>
+            }
+          />
           <p className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-text-muted lg:justify-start">
             <span>${founderPrice}/month founder price</span>
             <span aria-hidden>·</span>

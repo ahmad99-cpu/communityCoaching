@@ -57,18 +57,18 @@ export function Faq() {
   const groups = groupItems(items);
 
   return (
-    <section className="border-t border-navy-border py-20 sm:py-24">
-      <Container>
-        <Reveal>
-          <div className="text-center">
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">Before you join</p>
-            <h2 className="section-heading mt-3">FAQs</h2>
-          </div>
+    <section className="border-t border-navy-border py-20 sm:py-28">
+      <Container className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className="section-heading">
+            Before <span className="text-gold">you join.</span>
+          </h2>
+          <AskEixn />
         </Reveal>
-        <div className="mx-auto mt-10 max-w-3xl space-y-10">
+        <div className="space-y-10">
           {groups.map((g) => (
             <div key={g.title}>
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">{g.title}</p>
+              <p className="text-sm font-bold text-gold">{g.title}</p>
               <div className="mt-3 border-t border-navy-border">
                 {g.items.map((f) => (
                   <Item key={f.q} q={f.q} a={f.a} open={open === f.q} onToggle={() => setOpen(open === f.q ? null : f.q)} />
@@ -77,8 +77,6 @@ export function Faq() {
             </div>
           ))}
         </div>
-
-        <AskEixn />
       </Container>
     </section>
   );
@@ -95,7 +93,7 @@ function AskEixn() {
   if (!discord && others.length === 0) return null;
 
   return (
-    <Reveal className="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-4 border-t border-navy-border pt-8 text-center sm:flex-row sm:justify-between sm:text-left">
+    <div className="mt-10 flex flex-col gap-4 border-t border-navy-border pt-8">
       <div>
         <p className="font-extrabold text-text">Still have a question?</p>
         <p className="mt-0.5 text-sm text-text-muted">Ask Eixn directly. You&apos;ll get a real answer, not a bot.</p>
@@ -126,6 +124,6 @@ function AskEixn() {
           </a>
         ))}
       </div>
-    </Reveal>
+    </div>
   );
 }

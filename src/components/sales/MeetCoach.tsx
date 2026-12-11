@@ -48,50 +48,48 @@ const STATS = [
 
 export function MeetCoach() {
   return (
-    <section className="border-y border-navy-border bg-navy-raised/40 py-20 sm:py-24">
-      <Container>
-        <Reveal className="mx-auto max-w-3xl">
-          <div className="text-center">
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">The coach behind 6SLOT</p>
-            <h2 className="section-heading mt-3">Meet your coach</h2>
-          </div>
-
-          <div className="mt-10 space-y-5 text-base leading-relaxed text-text-muted sm:text-lg">
-            <p>
-              <G>Jad Hammoud</G>, known as <G>Eixn</G>, played professionally for years and competed at the highest
-              level. But the coaching didn't start when <G>Eixn</G> retired. It started long before that.
-            </p>
-            <p>
-              Through his entire playing career, he was coaching. No platform, no audience. Just teammates, friends and
-              players in his circle trying to figure their game out.
-            </p>
-            <p>
-              That instinct took over when <G>Eixn</G> found himself helping the young players on the <G>PSG Quest</G>{" "}
-              roster. The team went on to reach Tier 1, Top 4 at the <G>Bali Major</G>, Top 6 at the{" "}
-              <G>Esports World Cup</G>, and a qualification to <G>The International</G>.
-            </p>
-            <p>
-              Since then, <G>Eixn</G> has helped <G>500+ players</G> climb out of their rank through{" "}
-              <a href={site.links.eixnCoaching} target="_blank" rel="noopener noreferrer" data-umami-event="eixn-dota.com: Meet the coach" className="font-semibold text-text underline decoration-gold/50 underline-offset-2 transition hover:text-gold">
-                1-on-1 coaching
-              </a>
-              .{" "}
-              <G>6SLOT</G> is how he brings that same approach to more players at once: one topic a week, real games,
-              live practice, and a community grinding the same way you are.
-            </p>
-          </div>
+    <section className="border-y border-navy-border bg-navy-raised/40 py-20 sm:py-28">
+      <Container className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className="section-heading">
+            Meet your <span className="text-gold">coach.</span>
+          </h2>
+          <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8">
+            {STATS.map((s) => (
+              <div key={s.label} className="border-t border-navy-border pt-4">
+                <dd className="text-4xl font-black text-text">
+                  <StatValue value={s.value} />
+                </dd>
+                <dt className="mt-1 text-sm font-semibold text-text-muted">{s.label}</dt>
+                {s.note && <p className="mt-1.5 text-xs leading-snug text-text-muted">{s.note}</p>}
+              </div>
+            ))}
+          </dl>
         </Reveal>
 
-        <Reveal className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-card border border-navy-border bg-navy-border sm:grid-cols-4">
-          {STATS.map((s) => (
-            <div key={s.label} className="flex flex-col items-center justify-center bg-navy-raised px-4 py-6 text-center">
-              <span className="text-3xl font-black text-text">
-                <StatValue value={s.value} />
-              </span>
-              <span className="mt-1 text-xs font-bold uppercase tracking-widest text-text-muted">{s.label}</span>
-              {s.note && <span className="mt-1.5 text-[11px] italic leading-snug text-text-muted">{s.note}</span>}
-            </div>
-          ))}
+        <Reveal delay={0.08} className="space-y-5 text-base leading-relaxed text-text-muted sm:text-lg">
+          <p>
+            <G>Jad Hammoud</G>, known as <G>Eixn</G>, played professionally for years and competed at the highest
+            level. But the coaching didn't start when <G>Eixn</G> retired. It started long before that.
+          </p>
+          <p>
+            Through his entire playing career, he was coaching. No platform, no audience. Just teammates, friends and
+            players in his circle trying to figure their game out.
+          </p>
+          <p>
+            That instinct took over when <G>Eixn</G> found himself helping the young players on the <G>PSG Quest</G>{" "}
+            roster. The team went on to reach Tier 1, Top 4 at the <G>Bali Major</G>, Top 6 at the{" "}
+            <G>Esports World Cup</G>, and a qualification to <G>The International</G>.
+          </p>
+          <p>
+            Since then, <G>Eixn</G> has helped <G>500+ players</G> climb out of their rank through{" "}
+            <a href={site.links.eixnCoaching} target="_blank" rel="noopener noreferrer" data-umami-event="eixn-dota.com: Meet the coach" className="font-semibold text-text underline decoration-gold/50 underline-offset-2 transition hover:text-gold">
+              1-on-1 coaching
+            </a>
+            .{" "}
+            <G>6SLOT</G> is how he brings that same approach to more players at once: one topic a week, real games,
+            live practice, and a community grinding the same way you are.
+          </p>
         </Reveal>
       </Container>
     </section>

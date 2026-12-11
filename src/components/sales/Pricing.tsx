@@ -138,7 +138,7 @@ function MembershipCard() {
   const plan = foundersSoldOut ? pricing.member : pricing.founder;
 
   return (
-    <div id="join" className="card relative grid overflow-hidden border-2 border-gold shadow-[0_0_60px_-20px_rgba(232,181,74,0.5)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+    <div id="join" className="relative grid overflow-hidden rounded-[20px] border-2 border-gold bg-navy-raised shadow-[0_0_60px_-20px_rgba(232,181,74,0.5)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <div className="flex flex-col p-6 sm:p-8 md:border-r md:border-navy-border">
         {foundersSoldOut ? (
           <span className="self-start rounded-full border border-gold/60 bg-gold/10 px-3 py-1 text-[11px] font-black uppercase tracking-widest text-gold">
@@ -149,7 +149,7 @@ function MembershipCard() {
             Founder price
           </span>
         )}
-        <h3 className="mt-4 text-sm font-black uppercase tracking-[0.2em] text-text">6SLOT Membership</h3>
+        <h3 className="mt-4 text-sm font-semibold text-text-muted">6SLOT Membership</h3>
         <p className="mt-3">
           {/* The real anchor: $27 is the actual price once founder spots are gone. */}
           {!foundersSoldOut && pricing.member.price > pricing.founder.price && (
@@ -181,7 +181,7 @@ function MembershipCard() {
       </div>
 
       <div className="border-t border-navy-border bg-navy/40 p-6 sm:p-8 md:border-t-0">
-        <p className="text-xs font-black uppercase tracking-[0.2em] text-text-muted">Everything included</p>
+        <p className="text-sm font-semibold text-text-muted">Everything included</p>
         <div className="mt-5">
           <Features plan={pricing.founder} showHighlight={!foundersSoldOut} />
         </div>
@@ -194,26 +194,19 @@ export function Pricing() {
   const pricing = useContent("pricing");
 
   return (
-    <section id="pricing" className="scroll-mt-16 py-20 sm:py-24">
+    <section id="pricing" className="scroll-mt-16 py-20 sm:py-28">
       <Container>
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">Membership</p>
-          <h2 className="section-heading mt-3">{pricing.heading}</h2>
+          <h2 className="section-heading">{pricing.heading}</h2>
           <p className="mt-4 text-text-muted sm:text-lg">{pricing.subheading}</p>
         </Reveal>
 
         <Reveal className="mx-auto mt-12 max-w-4xl space-y-4">
           <MembershipCard />
-          <Referral />
-
-          <div className="flex items-center justify-center gap-3 rounded-card border border-navy-border bg-navy-raised/60 px-5 py-4 text-center">
-            <Icon name="shield" className="h-6 w-6 text-gold" />
-            <p className="text-sm font-bold text-text sm:text-base">
-              {pricing.guarantee}{" "}
-              <Link to="/policies/refund" className="-my-2.5 inline-block py-2.5 text-xs font-semibold text-text-muted underline underline-offset-2 hover:text-text">
-                Terms
-              </Link>
-            </p>
+          {/* Two panels under the card: bring a friend, and the guarantee */}
+          <div className="grid gap-4 md:grid-cols-2">
+            <Referral />
+            <Guarantee text={pricing.guarantee} />
           </div>
 
           <p className="text-center text-xs text-text-muted">{pricing.smallPrint}</p>
@@ -327,5 +320,25 @@ function Checkout({ label, children }: { label: string; children?: ReactNode }) 
         </p>
       </div>
     </>
+  );
+}
+
+/** The money-back guarantee as its own panel. The first sentence of the text is the headline. */
+function Guarantee({ text }: { text: string }) {
+  const cut = text.indexOf(". ");
+  const head = cut === -1 ? text : text.slice(0, cut + 1);
+  const rest = cut === -1 ? "" : text.slice(cut + 2);
+  return (
+    <div className="relative flex h-full flex-col overflow-hidden rounded-[20px] border border-gold/40 bg-[radial-gradient(ellipse_80%_90%_at_100%_0%,rgba(232,181,74,0.16),transparent_70%)] bg-navy-raised/60 p-6 sm:p-7">
+      <Icon name="shield" aria-hidden className="pointer-events-none absolute -right-6 -top-6 h-40 w-40 text-gold/10" />
+      <p className="relative text-sm font-semibold text-gold">First-session guarantee</p>
+      <h3 className="relative mt-2 text-2xl font-black uppercase leading-none tracking-tight text-text">{head}</h3>
+      {rest && <p className="relative mt-4 text-lg font-semibold leading-snug text-text">{rest}</p>}
+      <p className="relative mt-auto pt-5 text-sm text-text-muted">
+        <Link to="/policies/refund" className="-my-2.5 inline-block py-2.5 underline underline-offset-2 hover:text-text">
+          Read the refund terms
+        </Link>
+      </p>
+    </div>
   );
 }

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Container, WideContainer } from "@/components/layout/Container";
 import { Reveal } from "@/components/common/Reveal";
-import { CtaButton } from "@/components/site/CtaButton";
+import { m, useReducedMotion } from "framer-motion";
+import { PillCta } from "@/components/site/CtaButton";
 import { FounderSpotsLeft } from "@/components/site/FounderSpotsLeft";
 import { AegisEmblem } from "@/components/site/AegisEmblem";
 import { Icon, type IconName } from "@/components/site/Icons";
@@ -53,16 +54,16 @@ export function BattlePass() {
         <WideContainer className="relative">
           <div className="mx-auto grid max-w-6xl items-center gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-10">
             <div className="text-center md:text-left">
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">6SLOT Battle Pass · Season 1</p>
-              <h1 className="section-heading mt-3 max-w-3xl">
+              <p className="text-sm font-semibold text-gold">6SLOT Battle Pass, Season 1</p>
+              <h1 className="section-heading mt-3 max-w-3xl sm:text-6xl">
                 Every member levels up <span className="text-gold">the whole community.</span>
               </h1>
               <p className="mx-auto mt-3 max-w-xl text-lg text-text-muted md:mx-0">
                 Every new member fills the bar. Every level, everyone wins.
               </p>
               <XpBar count={count} nextIndex={nextIndex} next={next} />
-              <div className="mt-5">
-                <CtaButton className="w-full px-8 py-3.5 sm:w-auto" />
+              <div className="mt-6">
+                <PillCta />
               </div>
             </div>
 
@@ -71,14 +72,15 @@ export function BattlePass() {
               type="button"
               onClick={openAegis}
               aria-label="See the Aegis replica details"
-              className="group relative mx-auto block w-[200px] text-center sm:w-[230px]"
+              className="group relative mx-auto block w-[230px] text-center sm:w-[320px]"
             >
               <div aria-hidden className="absolute inset-[12%] rounded-full bg-gold/25 blur-3xl" />
-              <AegisEmblem eager className="relative mx-auto aspect-square w-[170px] transition duration-500 group-hover:scale-[1.05] sm:w-[200px]" />
-              <p className="relative mt-2 text-[11px] font-black uppercase tracking-[0.2em] text-gold">
-                Level {BATTLE_PASS.length} · Final reward
-              </p>
-              <p className="relative font-display text-lg font-bold text-text">The Aegis replica</p>
+              {/* The one moving thing in the header: the trophy hangs in the air. */}
+              <div className="aegis-float relative">
+                <AegisEmblem eager className="mx-auto aspect-square w-[200px] transition duration-500 group-hover:scale-[1.05] sm:w-[280px]" />
+              </div>
+              <p className="relative mt-3 text-sm font-semibold text-gold">Level {BATTLE_PASS.length}, the final reward</p>
+              <p className="relative text-xl font-black uppercase tracking-tight text-text">The Aegis replica</p>
               <p className="relative inline-flex items-center gap-1 text-xs text-text-muted transition group-hover:text-gold">
                 1:1 scale, 42 cm · Tap for details <Icon name="arrow" className="h-3 w-3" />
               </p>
@@ -96,9 +98,12 @@ export function BattlePass() {
               aria-hidden
               className="absolute left-[12.5%] right-[12.5%] top-5 hidden h-1 rounded-full bg-navy-border lg:block"
             >
-              <div
-                className="h-full origin-left rounded-full bg-gradient-to-r from-gold-dark to-gold shadow-[0_0_14px_rgba(232,181,74,0.6)] transition-transform duration-[1400ms] ease-out"
-                style={{ transform: `scaleX(${trackFill(reached)})` }}
+              <m.div
+                className="h-full origin-left rounded-full bg-gradient-to-r from-gold-dark to-gold shadow-[0_0_14px_rgba(232,181,74,0.6)]"
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: trackFill(reached) }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
               />
             </li>
             {BATTLE_PASS.map((level, i) => (
@@ -127,7 +132,7 @@ export function BattlePass() {
   );
 }
 
-/** The member count, and how many more until the next level. */
+/** The member count as a real bar: it fills on load, with a mark at each level. */
 function XpBar({
   count,
   nextIndex,
@@ -137,15 +142,15 @@ function XpBar({
   nextIndex: number;
   next: BattlePassLevel | null;
 }) {
+  const reduce = useReducedMotion();
+  const share = Math.min(1, count / FINAL_GOAL);
   return (
-    <div className="mx-auto mt-5 max-w-xl rounded-card border border-gold/30 bg-navy-raised/70 px-5 py-3.5 text-left md:mx-0">
+    <div className="mx-auto mt-7 max-w-xl text-left md:mx-0">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         {count > 0 ? (
           <p>
-            <span className="text-3xl font-black text-text">{fmt(count)}</span>
-            <span className="ml-1.5 text-xs font-bold uppercase tracking-widest text-text-muted">
-              / {fmt(FINAL_GOAL)} members
-            </span>
+            <span className="text-5xl font-black leading-none text-text">{fmt(count)}</span>
+            <span className="ml-2 text-sm font-semibold text-text-muted">of {fmt(FINAL_GOAL)} members</span>
           </p>
         ) : (
           <p className="text-lg font-extrabold text-text">Season 1 starts with you.</p>
@@ -160,6 +165,28 @@ function XpBar({
           )}
         </p>
       </div>
+      <div className="relative mt-4 h-3 rounded-full bg-navy-border/70">
+        <m.div
+          className="h-full origin-left rounded-full bg-gradient-to-r from-gold-dark to-gold shadow-[0_0_18px_rgba(232,181,74,0.6)]"
+          initial={{ scaleX: reduce ? share : 0 }}
+          animate={{ scaleX: share }}
+          transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1], delay: 0.35 }}
+        />
+        {BATTLE_PASS.slice(0, -1).map((l) => (
+          <span key={l.goal} aria-hidden className="absolute top-0 h-full w-0.5 bg-navy" style={{ left: `${(l.goal / FINAL_GOAL) * 100}%` }} />
+        ))}
+      </div>
+      <ol aria-hidden className="relative mt-2 h-4 text-xs font-semibold text-text-muted">
+        {BATTLE_PASS.map((l, i) => (
+          <li
+            key={l.goal}
+            className={`absolute ${i === BATTLE_PASS.length - 1 ? "right-0" : "-translate-x-1/2"} ${count >= l.goal ? "text-gold" : ""}`}
+            style={i === BATTLE_PASS.length - 1 ? undefined : { left: `${(l.goal / FINAL_GOAL) * 100}%` }}
+          >
+            {fmt(l.goal)}
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
@@ -217,28 +244,37 @@ function LevelCard({
         {unlocked ? <Icon name="check" className="h-4 w-4" /> : index + 1}
       </span>
 
-      <Reveal delay={index * 0.05} className="flex flex-1 flex-col lg:mt-4">
+      <Reveal delay={index * 0.08} className="flex flex-1 flex-col lg:mt-5">
         <article
-          className={`flex flex-1 flex-col rounded-card border p-4 ${
+          className={`relative flex flex-1 flex-col overflow-hidden rounded-[20px] border p-5 transition duration-300 hover:-translate-y-1 ${
             isLast
-              ? "border-gold/60 bg-[linear-gradient(180deg,rgba(232,181,74,0.12),rgba(232,181,74,0.02))] shadow-[0_0_40px_-14px_rgba(232,181,74,0.5)]"
-              : unlocked || isNext
-                ? "border-gold/50 bg-navy-raised"
-                : "border-navy-border bg-navy-raised/60"
+              ? "border-gold/60 bg-[linear-gradient(180deg,rgba(232,181,74,0.14),rgba(232,181,74,0.02))] shadow-[0_0_50px_-14px_rgba(232,181,74,0.55)]"
+              : unlocked
+                ? "border-gold/50 bg-navy-raised shadow-[0_0_40px_-18px_rgba(232,181,74,0.5)]"
+                : isNext
+                  ? "border-gold/40 bg-navy-raised"
+                  : "border-navy-border bg-navy-raised/60"
           }`}
         >
-          {/* Goal + status */}
-          <div className="flex items-center justify-between gap-2">
-            <p className="whitespace-nowrap text-[11px] font-black uppercase tracking-[0.16em] text-text-muted">
-              {fmt(level.goal)} members
-            </p>
+          {/* The level's number, huge and faint, behind the card */}
+          <span
+            aria-hidden
+            className={`pointer-events-none absolute -right-2 -top-7 select-none text-[8.5rem] font-black leading-none ${
+              unlocked || isLast ? "text-gold/10" : "text-white/[0.04]"
+            }`}
+          >
+            {index + 1}
+          </span>
+
+          <div className="relative flex items-center justify-between gap-2">
+            <p className="text-sm font-semibold text-gold">Level {index + 1}</p>
             <StatusPill unlocked={unlocked} isNext={isNext} />
           </div>
-
-          <h3 className="mt-3 text-center text-lg font-extrabold leading-tight text-text">{level.title}</h3>
+          <h3 className="relative mt-3 text-2xl font-black uppercase leading-none tracking-tight text-text">{level.title}</h3>
+          <p className="relative mt-1.5 text-sm text-text-muted">At {fmt(level.goal)} members</p>
 
           {isNext && (
-            <div className="mt-3">
+            <div className="relative mt-4">
               <div className="h-1.5 overflow-hidden rounded-full bg-navy-border">
                 <div
                   className="h-full rounded-full bg-gold"
@@ -247,17 +283,17 @@ function LevelCard({
                   }}
                 />
               </div>
-              <p className="mt-1 text-center text-xs text-text-muted">
-                <strong className="text-gold">{fmt(level.goal - count)}</strong> to go
+              <p className="mt-1.5 text-xs text-text-muted">
+                <strong className="text-gold">{fmt(level.goal - count)}</strong> members to go
               </p>
             </div>
           )}
 
-          {/* Rewards: tap a tile for the details. Same tile size on every card, centered when there are only two */}
-          <ul className="mt-auto flex justify-center gap-2 pt-4 lg:gap-1.5">
+          {/* Rewards: one row each, tap for the details */}
+          <ul className="relative mt-auto divide-y divide-white/5 pt-5">
             {level.rewards.map((r) => (
-              <li key={r.label} className="w-[calc((100%-1rem)/3)] lg:w-[calc((100%-0.75rem)/3)]">
-                <RewardTile reward={r} unlocked={unlocked} onClick={() => onReward(r)} />
+              <li key={r.label}>
+                <RewardRow reward={r} unlocked={unlocked} onClick={() => onReward(r)} />
               </li>
             ))}
           </ul>
@@ -271,7 +307,7 @@ function LevelCard({
 function SeasonContinues() {
   const levels = Array.from({ length: COMING_SOON_LEVELS }, (_, i) => BATTLE_PASS.length + i + 1);
   return (
-    <div className="mx-auto mt-8 flex max-w-xl flex-col items-center gap-4 rounded-card border border-dashed border-navy-border bg-navy-raised/40 px-6 py-5 text-center sm:flex-row sm:text-left lg:max-w-6xl">
+    <div className="mx-auto mt-8 flex max-w-xl flex-col items-center gap-4 rounded-[20px] border border-dashed border-navy-border bg-navy-raised/40 px-6 py-5 text-center sm:flex-row sm:text-left lg:max-w-6xl">
       <div className="flex shrink-0 items-center gap-2">
         {levels.map((n) => (
           <span
@@ -378,7 +414,7 @@ function Close() {
           Join, bring your stack, and unlock the next level together.
         </p>
         <div className="mt-8 flex flex-col items-center gap-4">
-          <CtaButton className="w-full px-10 py-4 text-base sm:w-auto" />
+          <PillCta />
           <FounderSpotsLeft className="text-sm" />
         </div>
       </Container>
@@ -389,7 +425,7 @@ function Close() {
 /* ---------------------------------------------------------------- Reward tiles */
 
 /** A reward's picture: gold tag on top (who gets it), the icon, and ×N when several members win. */
-function RewardArt({ reward, locked = false }: { reward: BattlePassReward; locked?: boolean }) {
+function RewardArt({ reward, locked = false, compact = false }: { reward: BattlePassReward; locked?: boolean; compact?: boolean }) {
   const prize = reward.kind === "prize";
   const lit = !locked && !prize; // an unlocked reward for everyone glows like a prize
   return (
@@ -402,38 +438,28 @@ function RewardArt({ reward, locked = false }: { reward: BattlePassReward; locke
             : "border-gold/25 bg-navy bg-[radial-gradient(circle_at_50%_45%,rgba(232,181,74,0.13),transparent_70%)]"
       }`}
     >
-      <span
-        className={`absolute inset-x-0 top-0 py-[3px] text-center text-[8px] font-black uppercase leading-none tracking-[0.12em] ${
-          prize ? "bg-gold text-navy" : "bg-gold/15 text-gold"
-        }`}
-      >
-        {prize ? "Prize" : "For all"}
-      </span>
+      {!compact && (
+        <span
+          className={`absolute inset-x-0 top-0 py-[3px] text-center text-[8px] font-black uppercase leading-none tracking-[0.12em] ${
+            prize ? "bg-gold text-navy" : "bg-gold/15 text-gold"
+          }`}
+        >
+          {prize ? "Prize" : "For all"}
+        </span>
+      )}
       {reward.aegis ? (
-        <AegisEmblem className="mt-2 h-[66%] w-[66%]" />
+        <AegisEmblem className={compact ? "h-[78%] w-[78%]" : "mt-2 h-[66%] w-[66%]"} />
       ) : reward.glyph ? (
-        <span className="mt-2 font-display text-[clamp(1.5rem,2.4vw,2.25rem)] font-bold leading-none text-gold">
-          {reward.glyph}
-        </span>
+        <span className={`font-black leading-none text-gold ${compact ? "text-lg" : "mt-2 text-4xl"}`}>{reward.glyph}</span>
       ) : reward.icon ? (
-        <Icon name={reward.icon} className="mt-2 h-[38%] w-[38%] text-gold" />
+        <Icon name={reward.icon} className={`text-gold ${compact ? "h-[46%] w-[46%]" : "mt-2 h-[38%] w-[38%]"}`} />
       ) : null}
-      {reward.winners && reward.winners > 1 && (
-        <span className="absolute bottom-1 right-1 rounded-full border border-gold bg-navy px-1.5 text-[11px] font-black leading-[18px] text-gold">
-          ×{reward.winners}
-        </span>
-      )}
-      {locked && (
-        <span className="absolute bottom-1 left-1 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-navy/90 text-text-muted">
-          <Icon name="lock" className="h-2.5 w-2.5" />
-        </span>
-      )}
     </span>
   );
 }
 
-/** A tappable reward: the picture plus a 2-4 word label. */
-function RewardTile({
+/** A tappable reward row: its picture, its name, and who gets it. */
+function RewardRow({
   reward,
   unlocked,
   onClick,
@@ -442,19 +468,30 @@ function RewardTile({
   unlocked: boolean;
   onClick: () => void;
 }) {
+  const who =
+    reward.kind === "prize"
+      ? reward.winners && reward.winners > 1
+        ? `${reward.winners} winners drawn`
+        : "1 winner drawn"
+      : "Every member";
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={`${reward.label}: see details`}
-      className="group flex w-full flex-col items-center text-center"
+      className="group flex w-full items-center gap-3 py-2.5 text-left"
     >
-      <span className="block w-full transition duration-300 group-hover:-translate-y-1">
-        <RewardArt reward={reward} locked={!unlocked} />
+      <span className="block w-12 shrink-0 transition duration-300 group-hover:scale-105">
+        <RewardArt reward={reward} locked={!unlocked} compact />
       </span>
-      <span className="mt-1.5 text-[11px] font-bold leading-tight text-text transition group-hover:text-gold">
-        {reward.label}
+      <span className="min-w-0 flex-1">
+        <span className="block font-bold leading-tight text-text transition group-hover:text-gold">{reward.label}</span>
+        <span className={`mt-0.5 block text-xs ${reward.kind === "prize" ? "font-semibold text-gold" : "text-text-muted"}`}>{who}</span>
       </span>
+      <Icon
+        name={unlocked ? "arrow" : "lock"}
+        className="h-4 w-4 shrink-0 text-text-muted transition group-hover:translate-x-0.5 group-hover:text-gold"
+      />
     </button>
   );
 }
@@ -498,7 +535,7 @@ function Dialog({
       onClick={onClose}
     >
       <div
-        className={`relative w-full overflow-hidden rounded-card border border-gold/40 bg-navy-raised p-6 shadow-[0_0_80px_-20px_rgba(232,181,74,0.5)] sm:p-8 ${className}`}
+        className={`relative w-full overflow-hidden rounded-[20px] border border-gold/40 bg-navy-raised p-6 shadow-[0_0_80px_-20px_rgba(232,181,74,0.5)] sm:p-8 ${className}`}
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -533,10 +570,10 @@ function RewardDetails({
       <div className="mx-auto w-32">
         <RewardArt reward={reward} />
       </div>
-      <p className="mt-5 text-[11px] font-black uppercase tracking-[0.2em] text-gold">
-        Level {level} · {fmt(BATTLE_PASS[level - 1].goal)} members
+      <p className="mt-5 text-sm font-semibold text-gold">
+        Level {level}, {fmt(BATTLE_PASS[level - 1].goal)} members
       </p>
-      <h2 id="reward-title" className="mt-1.5 font-display text-2xl font-bold text-text">
+      <h2 id="reward-title" className="mt-1.5 text-2xl font-black uppercase tracking-tight text-text">
         {reward.label}
       </h2>
       <p className="mt-3 leading-relaxed text-text-muted">{reward.detail}</p>
@@ -558,10 +595,10 @@ function AegisDetails({ onClose }: { onClose: () => void }) {
       </div>
 
       <div>
-        <p className="text-[11px] font-black uppercase tracking-[0.2em] text-gold">
-          Level {BATTLE_PASS.length} · {fmt(FINAL_GOAL)} members
+        <p className="text-sm font-semibold text-gold">
+          Level {BATTLE_PASS.length}, {fmt(FINAL_GOAL)} members
         </p>
-        <h2 id="aegis-title" className="mt-2 font-display text-3xl font-bold text-text">
+        <h2 id="aegis-title" className="mt-2 text-3xl font-black uppercase tracking-tight text-text">
           The Aegis replica
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-text-muted">

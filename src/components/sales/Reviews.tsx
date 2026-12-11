@@ -59,15 +59,15 @@ export function Reviews() {
   const lastSpansOnTablet = rest.length % 2 === 1;
 
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-20 sm:py-28">
       <WideContainer>
         {/* Title across the top, link to every review on the right */}
         <Reveal className="flex flex-col items-center gap-4 text-center lg:flex-row lg:items-end lg:justify-between lg:text-left">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">What players say after a session with Eixn</p>
-            <h2 className="section-heading mt-3">
+            <h2 className="section-heading">
               Real players. <span className="text-gold">Real progress.</span>
             </h2>
+            <p className="mt-4 text-text-muted">What players say after a 1-on-1 session with Eixn.</p>
           </div>
           <a
             href={METAFY_PROFILE_URL}
@@ -81,7 +81,7 @@ export function Reviews() {
 
         {/* Bento grid: featured review spans 2 of 3 columns, the rest fill the rows exactly (1 + 3 + 3). */}
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Reveal className="card flex h-full flex-col border-gold/40 p-6 sm:col-span-2 sm:p-8">
+          <Reveal className="flex h-full flex-col rounded-[20px] border border-gold/40 bg-navy-raised/60 p-6 sm:col-span-2 sm:p-8">
             <p className="text-2xl font-extrabold leading-snug text-text sm:text-3xl">{pull(featured.headline)}</p>
             <blockquote className="mt-3 leading-relaxed text-text-muted">&ldquo;{featured.text}&rdquo;</blockquote>
             <div className="mt-auto border-t border-navy-border pt-5">
@@ -93,7 +93,7 @@ export function Reviews() {
             <Reveal
               key={r.name}
               delay={(i % 3) * 0.06}
-              className={`card flex h-full flex-col p-6 ${lastSpansOnTablet && i === rest.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""}`}
+              className={`flex h-full flex-col rounded-[20px] border border-navy-border bg-navy-raised/60 p-6 ${lastSpansOnTablet && i === rest.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""}`}
             >
               <p className="text-lg font-extrabold leading-snug text-text">{pull(r.headline)}</p>
               <blockquote className="mt-2 text-sm leading-relaxed text-text-muted">&ldquo;{r.text}&rdquo;</blockquote>

@@ -31,7 +31,8 @@
   }
 
   .section-heading {
-    @apply font-display text-3xl font-bold tracking-wide text-text sm:text-4xl;
+    /* Same heavy, tight headline as the hero and eixn-dota.com. */
+    @apply text-3xl font-black uppercase leading-[0.98] tracking-tight text-text sm:text-5xl;
   }
 }
 
@@ -65,6 +66,29 @@
 }
 .hero-portrait {
   animation: hero-portrait-in 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+/* Members' rank-ups beside the portrait: they drop in one after the other once the portrait has
+   landed (the page's one orchestrated moment), then drift very slightly. */
+@keyframes hero-win-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-win-float {
+  to {
+    transform: translateY(-7px);
+  }
+}
+.hero-win {
+  animation: hero-win-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-win-float {
+  animation: hero-win-float 5s ease-in-out 2.6s infinite alternate;
 }
 .hero-portrait-frame {
   transform: translateY(var(--parallax-y, 0px));
@@ -102,6 +126,11 @@
 .topic-marquee__track--reverse {
   animation-direction: reverse;
 }
+/* The big-type version (Inside 6SLOT): wider items, so it gets more time and more room. */
+.topic-marquee__track--big {
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  animation-duration: 75s;
+}
 .topic-marquee:hover .topic-marquee__track {
   animation-play-state: paused;
 }
@@ -111,6 +140,18 @@
 .aegis-emblem {
   position: relative;
   filter: drop-shadow(0 0 16px rgba(232, 181, 74, 0.45));
+}
+.aegis-float {
+  animation: aegis-float 7s ease-in-out infinite;
+}
+@keyframes aegis-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
 }
 .aegis-emblem__shine {
   position: absolute;
@@ -173,6 +214,9 @@
     transition: none;
   }
   .aegis-emblem__shine,
+  .aegis-float,
+  .hero-win,
+  .hero-win-float,
   .hero-in,
   .hero-portrait,
   .animate-pulse-ring,

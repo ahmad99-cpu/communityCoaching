@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useMemberCounts } from "@/lib/memberCounts";
 import { scrollToJoin } from "@/lib/scrollToJoin";
 import { memberChannel, useMembership } from "@/lib/membership";
+import { Icon } from "@/components/site/Icons";
 
 /**
  * The main "CLAIM MY FOUNDER SPOT" call to action. Always jumps to the membership card first
@@ -11,11 +12,14 @@ export function CtaButton({
   children,
   className = "",
   memberLabel = "Open the Discord",
+  trailing,
 }: {
   children?: React.ReactNode;
   className?: string;
   /** What the button says for members (it opens the Discord); short in tight spots like the header. */
   memberLabel?: string;
+  /** Shown after the label, e.g. the arrow circle on the hero's pill button. */
+  trailing?: React.ReactNode;
 }) {
   const { foundersSoldOut } = useMemberCounts();
   const { pathname } = useLocation();
@@ -25,6 +29,7 @@ export function CtaButton({
     return (
       <a href={memberChannel(member)} target="_blank" rel="noopener noreferrer" className={`btn-gold ${className}`}>
         {memberLabel}
+        {trailing}
       </a>
     );
   }
@@ -41,6 +46,21 @@ export function CtaButton({
       }}
     >
       {children ?? (foundersSoldOut ? "Join 6SLOT" : "Claim my founder spot")}
+      {trailing}
     </Link>
+  );
+}
+
+/** The pill version with the arrow circle: the page's main button (hero, closing note, Battle Pass). */
+export function PillCta({ className = "" }: { className?: string }) {
+  return (
+    <CtaButton
+      className={`w-full rounded-full py-2.5 pl-9 pr-2.5 text-base sm:w-auto ${className}`}
+      trailing={
+        <span aria-hidden className="ml-3 flex h-11 w-11 items-center justify-center rounded-full bg-navy text-gold">
+          <Icon name="arrow" className="h-5 w-5" />
+        </span>
+      }
+    />
   );
 }

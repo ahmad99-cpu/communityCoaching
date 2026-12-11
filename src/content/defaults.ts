@@ -28,7 +28,7 @@ export const DEFAULT_CONTENT: SiteContent = {
 
   pricing: {
     heading: "Claim your spot",
-    subheading: "6SLOT is $27/month. The first 25 members lock in the $19 launch price for as long as they stay.",
+    subheading: "6SLOT is $27/month. One price, everything included.",
     founder: {
       name: "Founder",
       price: 19,
@@ -96,7 +96,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     valueBoxTitle: "How we value it:",
     valueBox: "a single 1-on-1 session with Eixn costs $55. Four live sessions a month at that rate is $220, and each one runs 3+ hours.",
     guarantee: "Try your first session. Not for you? Get your money back, no questions asked.",
-    smallPrint: "Cancel anytime. Founders who cancel lose their $19 price permanently.",
+    smallPrint: "Cancel anytime.",
   },
 
   faq: {
@@ -146,8 +146,8 @@ export const DEFAULT_CONTENT: SiteContent = {
       // Joining & pricing
       {
         group: "Joining & pricing",
-        q: "Why do founders pay $19 instead of $27?",
-        a: "6SLOT is $27/month. Founders are the first 25 in: they help shape the sessions, the topics and the community from day one, so they lock in the $19 launch price for as long as they stay subscribed. Once the 25 founder spots are gone, it's $27.",
+        q: "How much is 6SLOT?",
+        a: "6SLOT is $27/month, with everything included: the weekly live session, the recordings of every past session, the members' Discord and the giveaways. Cancel anytime.",
       },
       {
         group: "Joining & pricing",
@@ -162,7 +162,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       {
         group: "Joining & pricing",
         q: "Can I cancel or get a refund?",
-        a: "Yes, cancel anytime. If your subscription isn't renewed before the next session, your access ends, and founders who cancel lose the $19 price for good. Not for you after your first session? Ask for a refund before your second one, no questions asked. Refunds go back through PayPal, minus PayPal's processing fee (usually around $1), because PayPal doesn't return it to us.",
+        a: "Yes, cancel anytime. If your subscription isn't renewed before the next session, your access ends. Not for you after your first session? Ask for a refund before your second one, no questions asked. Refunds go back through PayPal, minus PayPal's processing fee (usually around $1), because PayPal doesn't return it to us.",
       },
     ],
   },

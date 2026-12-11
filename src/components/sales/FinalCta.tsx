@@ -14,7 +14,7 @@ import eixnSmile1024 from "@/assets/eixn-smile-1024.webp";
  * the hero shows authority, the ending shows the person.
  */
 export function FinalCta() {
-  const founderPrice = useContent("pricing").founder.price;
+  const price = useContent("pricing").member.price;
   return (
     <section className="relative overflow-hidden border-t border-navy-border py-20 sm:py-28">
       <div
@@ -69,7 +69,7 @@ export function FinalCta() {
             }
           />
           <p className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-text-muted lg:justify-start">
-            <span>${founderPrice}/month founder price</span>
+            <span>${price}/month</span>
             <span aria-hidden>·</span>
             <span>First-session money-back guarantee</span>
             <span aria-hidden>·</span>
